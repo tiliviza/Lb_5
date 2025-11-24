@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 12px;
+            display: none;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .students_list {
+            border: 1px solid #ccc;
+            padding: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Посещаемость</h2>
+
+    <form id="attendance_form">
+        <div class="form-group">
+            <label for="group">Группа:</label>
+            <select id="group" name='group' required>
+                <option value="">Выберите группу:</option>
+                <option value="ПИ-123">ПИ-123</option>
+                <option value="УС-123">УС-123</option>
+                <option value="ИС-123">ИС-123</option>
+            </select>
+            <div class="error" id="group_error">Пожалуйста, выберите группу</div>
+        </div>
+
+        <div class="form-group">
+            <label for="discipline">Дисциплина:</label>
+            <select id="discipline" name='discipline' required>
+                <option value="">Выберите дисциплину:</option>
+                <option value="Базы данных">Базы данных</option>
+                <option value="Программирование">Программирование</option>
+                <option value="Методы оптимизации">Методы оптимизации</option>
+            </select>
+            <div class="error" id="discipline_error">Пожалуйста, выберите дисциплину</div>
+        </div>
+
+        <div class="form-group">
+            <label for="topic">Тема занятия:</label>
+            <input type="text" id="topic" name='topic' minlength="7">
+            <div class="error" id="topic_error">Название темы должно превышать 7 символов</div>
+        </div>
+
+        <div class="form-group">
+            <label>Список студентов:</label>
+            <div class="students_list">
+                <div><input type="checkbox" name="students" value="Кошкин К.К.">Кошкин К.К.</div>
+                <div><input type="checkbox" name="students" value="Симонов С.С.">Симонов С.С.</div>
+                <div><input type="checkbox" name="students" value="Евгеньев Е.Е.">Евгеньев Е.Е.</div>
+                <div><input type="checkbox" name="students" value="Борисов Б.Б.">Борисов Б.Б.</div>
+                <div><input type="checkbox" name="students" value="Янова Я.Я.">Янова Я.Я.</div>
+                <div><input type="checkbox" name="students" value="Кошкина К.К.">Кошкина К.К.</div>
+                <div><input type="checkbox" name="students" value="Марьянова М.М.">Марьянова М.М.</div>
+            </div>
+            <div class="error" id="students_error">Пожалуйста, выберите хотя бы одного студента</div>
+        </div>
+
+        <button type="submit">Сохранить</button>
+
+    </form>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

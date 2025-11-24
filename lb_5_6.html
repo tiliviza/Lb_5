@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 12px;
+            display: none;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .students_list {
+            border: 1px solid #ccc;
+            padding: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Регистрация</h2>
+
+    <form id="registration_form">
+        <div class="form-group">
+            <label for="name">Имя пользователя:</label>
+            <input type="text" id="name" name='name' minlength="6">
+            <div class="error" id="name_error">Имя пользователя должно содержать только латинские буквы и цифры, 6-20
+                символов!</div>
+        </div>
+
+
+        <div class="form-group">
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" name='password' minlength="8">
+            <div class="error" id="password_error">Пароль должен содержать минимум 8 символов, хотя бы одну заглавную
+                букву и хотя бы одну цифру!</div>
+        </div>
+
+        <div class="form-group">
+            <label for="password_c">Подтверждение пароля:</label>
+            <input type="password " id="password_c" name='password_c'>
+            <div class="error" id="password_c_error">Поле "Подтверждение пароля" должно в точности совпадать с полем
+                "Пароль"!</div>
+        </div>
+
+        <div class="form-group">
+            <label for="city">Город:</label>
+            <select id="city" name='city' required>
+                <option value="">Выберите город:</option>
+                <option value="Москва">Москва</option>
+                <option value="Санкт-Петербург">Санкт-Петербург</option>
+                <option value="Урюпинск">Урюпинск</option>
+            </select>
+            <div class="error" id="city_error">Выберите город!</div>
+        </div>
+
+        <button type="submit">Сохранить</button>
+
+    </form>
+
+    <script src="scriptt.js"></script>
+</body>
+
+</html>

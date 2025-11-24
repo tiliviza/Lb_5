@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery</title>
+    <style>
+        body {
+            font-family: "Raleway", sans-serif;
+            font-size: 17px;
+            margin: 0;
+            color: black;
+            letter-spacing: 0.5px;
+            background-color: rgb(255, 255, 255);
+        }
+
+        .section-title {
+            font-size: 30px;
+            letter-spacing: 5px;
+            color: rgb(0, 0, 0);
+            margin: 40px;
+            text-align: center;
+        }
+
+        b,
+        i,
+        p {
+            font-weight: 400;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #ccc;
+            height: 400px;
+            padding: 25px 10px 0px 10px;
+            margin: 0px 40px;
+            width: 300px;
+            text-align: center;
+        }
+
+        hr {
+            border: 1px solid rgb(211, 211, 211);
+        }
+
+        .button {
+            background-color: rgb(234, 234, 234);
+            color: rgb(49, 22, 8);
+            text-align: center;
+            text-decoration: none;
+            font-size: 17px;
+            border-radius: 20px;
+            font-family: "Raleway", sans-serif;
+        }
+
+        .button:hover {
+            -webkit-box-shadow: 0px 0px 26px -4px rgba(0, 0, 0, 0.93);
+            -moz-box-shadow: 0px 0px 26px -4px rgba(0, 0, 0, 0.93);
+            box-shadow: 0px 0px 26px -4px rgba(0, 0, 0, 0.93);
+            border-color: rgb(0, 0, 0);
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            display: none;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+
+
+        .container {
+            display: flex;
+            gap: 40px;
+        }
+
+        .form-sidebar {
+            width: 400px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <main>
+            <hr>
+            <span>
+                <h3 class="section-title">Книги о кошках</h3>
+            </span>
+            <section class="products">
+                <article class="product-card">
+                    <img src="book_1.png" width="150" height="200"><br>
+                    <b>Кошки</b><br>
+                    <br>
+                    <i>Николай Непомнящий</i>
+                    <p>929 руб.</p>
+                    <button type="button" class="button">Добавить в корзину</button>
+                </article>
+
+                <article class="product-card">
+                    <img src="book_2.png" height="200" width="150"><br>
+                    <b>Кошки. Большая энциклопедия</b><br>
+                    <br>
+                    <i>Дмитрий Смирнов</i>
+                    <p>1449 руб.</p>
+                    <button type="button" class="button">Добавить в корзину</button>
+                </article>
+
+                <article class="product-card">
+                    <img src="book_3.png" height="200" width="150"><br>
+                    <b>Сибирская кошка. Содержание и уход</b><br>
+                    <br>
+                    <i>Федорова Ольга</i>
+                    <p>359 руб.</p>
+                    <button type="button" class="button">Добавить в корзину</button>
+                </article>
+            </section>
+        </main>
+
+        <aside class="form-sidebar">
+            <h2>Форма для заполнения: </h2>
+
+            <form id="delivery_form">
+                <div class="form-group">
+                    <label for="book">Книга: </label>
+                    <select id="book" name='book'>
+                        <option value="">Выберите книгу</option>
+                    </select>
+                    <div class="error" id="book_error">Выберите книгу!</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Количество: </label>
+                    <input type="number" id="quantity" name='quantity' min="1" max="10">
+                    <div class="error" id="quantity_error">Введите количество от 1 до 10!</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Имя заказчика: </label>
+                    <input type="text" id="name" name='name'>
+                    <div class="error" id="name_error">Имя должно состоять из букв!</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Адрес доставки: </label>
+                    <input type="text" id="address" name='address'>
+                    <div class="error" id="address_error">Введите адрес доставки!</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Дата доставки: </label>
+                    <input type="date" id="date" name='date'>
+                    <div class="error" id="date_error">Выберите дату доставки!</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="comment">Комментарий: </label>
+                    <textarea id="comment" name='comment'></textarea>
+                </div>
+
+                <button type="submit">Сохранить</button>
+            </form>
+        </aside>
+    </div>
+
+    <script src="scripttt.js"></script>
+</body>
+
+</html>

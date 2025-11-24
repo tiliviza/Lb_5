@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery_data_result</title>
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <h2>Заказ оформлен!</h2>
+    <div class="result" id="result"></div>
+
+    <script>
+        const url_params = new URLSearchParams(window.location.search);
+
+        document.getElementById('result').innerHTML = `
+        <p>${url_params.get('buyername')}, спасибо за заказ! Ваш заказ: ${url_params.get('book')}
+        - будет доставлен ${url_params.get('date')} по адресу: ${url_params.get('address')}</p>
+        `;
+    </script>
+</body>
+
+</html>
